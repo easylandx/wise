@@ -160,5 +160,16 @@ $("help").onclick=e=>{if(e.target===$("help"))$("help").close()};
 synth?.getVoices();draw();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
+<script>
+/* owl eyes follow the mouse or finger */
+(()=>{let x,y,f=0;
+const look=()=>{f=0;document.querySelectorAll('svg circle[r="4.5"]').forEach(c=>{
+const m=c.parentNode.getScreenCTM();if(!m)return;
+const ex=+c.getAttribute("cx"),p=new DOMPoint(x,y).matrixTransform(m.inverse());
+const dx=p.x-ex,dy=p.y-51,d=Math.hypot(dx,dy),k=d>5.5?5.5/d:1;
+c.style.transform=`translate(${dx*k}px,${dy*k-1}px)`})};
+const move=e=>{x=e.clientX;y=e.clientY;f||=requestAnimationFrame(look)};
+addEventListener("pointermove",move,{passive:true});addEventListener("pointerdown",move,{passive:true})})();
+</script>
 </body>
 </html>
